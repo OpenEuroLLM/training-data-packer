@@ -1,4 +1,6 @@
 name: not-allowed-prop-release-default.yaml
+licenses:
+  - CC-BY-4.0
 catalogue: example
 id: id
 text: text

@@ -109,6 +109,7 @@ class TestProcess(unittest.TestCase):
         part = {"prefix": "p"} if prefix else None
         metadata = {
             "name": "dataset name",
+            "licenses": ["CC-BY-4.0"],
             "megatron-lm": {"default": {"source": "release"}, "dummy-tokenizer": {"huggingface": "dummy/tokenizer"}},
             "source": {"default": None, "part01": None, "part02": None},
             "release": {"default": {"input": "source", "pack": pack, "shard": "10d"}, "part01": part, "part02": part},

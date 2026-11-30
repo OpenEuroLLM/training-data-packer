@@ -97,6 +97,78 @@ class MegatronLmSchemaTest(unittest.TestCase):
             self.validator.validate_metadata(self.metadata)
 
 
+class LicensesSchemaTest(unittest.TestCase):
+    def setUp(self):
+        self.validator = Validator()
+        self.metadata = Metadata(copy.deepcopy(tests.helpers.metadata.minimal_metadata_dict))
+
+    @parameterized.expand(
+        [
+            ["cc0", "CC0-1.0"],
+            ["pddl", "PDDL-1.0"],
+            ["cc-by", "CC-BY-4.0"],
+            ["cc-by-sa", "CC-BY-SA-4.0"],
+            ["odc-by", "ODC-By-1.0"],
+            ["odbl", "ODbL-1.0"],
+            ["eupl", "EUPL-1.2"],
+            ["nlod", "NLOD-2.0"],
+            ["etalab", "etalab-2.0"],
+            ["ogl-uk", "OGL-UK-3.0"],
+            ["ogl-canada", "OGL-Canada-2.0"],
+            ["mit", "MIT"],
+            ["apache", "Apache-2.0"],
+            ["gpl", "GPL-3.0-only"],
+            ["artistic-2.0", "Artistic-2.0"],
+            ["isc", "ISC"],
+            ["epl-1.0", "EPL-1.0"],
+            ["mpl-2.0", "MPL-2.0"],
+            ["unlicense", "Unlicense"],
+            ["bsd-3-clause", "BSD-3-Clause"],
+            ["agpl-3.0-only", "AGPL-3.0-only"],
+            ["lgpl-2.1-only", "LGPL-2.1-only"],
+            ["bsd-2-clause", "BSD-2-Clause"],
+            ["cc-by-sa-3.0", "CC-BY-SA-3.0"],
+            ["cdla-permissive-1.0", "CDLA-Permissive-1.0"],
+            ["unknown", "unknown"],
+        ]
+    )
+    def test_valid_single(self, _name: str, license_id: str):
+        self.metadata["licenses"] = [license_id]
+        self.assertTrue(self.validator.validate_metadata(self.metadata))
+
+    def test_valid_several(self):
+        self.metadata["licenses"] = ["CC0-1.0", "CC-BY-4.0", "MIT"]
+        self.assertTrue(self.validator.validate_metadata(self.metadata))
+
+    def test_missing_invalid(self):
+        del self.metadata.data["licenses"]
+        with pytest.raises(ValueError):
+            self.validator.validate_metadata(self.metadata)
+
+    def test_singular_license_field_invalid(self):
+        self.metadata["license"] = ["MIT"]
+        with pytest.raises(ValueError):
+            self.validator.validate_metadata(self.metadata)
+
+    @parameterized.expand(
+        [
+            ["empty list", []],
+            ["not allowed", ["CC-BY-NC-4.0"]],
+            ["one not allowed", ["MIT", "CC-BY-NC-4.0"]],
+            ["wrong case", ["mit"]],
+            ["non-spdx spelling", ["Apache 2.0"]],
+            ["empty string", [""]],
+            ["duplicate", ["MIT", "MIT"]],
+            ["string instead of list", "MIT"],
+            ["not a string", [1]],
+        ]
+    )
+    def test_invalid(self, _name: str, licenses):
+        self.metadata["licenses"] = licenses
+        with pytest.raises(ValueError):
+            self.validator.validate_metadata(self.metadata)
+
+
 class LanguageAndTagsSchemaTest(unittest.TestCase):
     def setUp(self):
         self.validator = Validator()

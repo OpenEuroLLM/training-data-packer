@@ -1,4 +1,6 @@
 name: Test data
+licenses:
+  - CC-BY-4.0
 megatron-lm:
   default:
     source: release
