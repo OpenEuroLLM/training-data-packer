@@ -177,6 +177,12 @@ class LanguageAndTagsSchemaTest(unittest.TestCase):
     @parameterized.expand(
         [
             ["language", "language", "ces_Latn"],
+            ["two letter language", "language", "cs_Latn"],
+            ["missing script", "language", "ces"],
+            ["lowercase script", "language", "ces_latn"],
+            ["uppercase language", "language", "CES_Latn"],
+            ["hyphen separator", "language", "ces-Latn"],
+            ["empty language", "language", ""],
             ["tags", "tags", ["web", "curated"]],
             ["empty tags", "tags", []],
         ]
@@ -189,13 +195,8 @@ class LanguageAndTagsSchemaTest(unittest.TestCase):
 
     @parameterized.expand(
         [
-            ["two letter language", "language", "cs_Latn"],
-            ["missing script", "language", "ces"],
-            ["lowercase script", "language", "ces_latn"],
-            ["uppercase language", "language", "CES_Latn"],
-            ["hyphen separator", "language", "ces-Latn"],
-            ["empty language", "language", ""],
             ["language list", "language", ["ces_Latn"]],
+            ["non-string language", "language", 1],
             ["empty tag", "tags", [""]],
             ["non-string tag", "tags", [1]],
             ["tags not list", "tags", "web"],
@@ -208,9 +209,8 @@ class LanguageAndTagsSchemaTest(unittest.TestCase):
 
     @parameterized.expand(
         [
-            ["two letter language", "language", "cs_Latn"],
-            ["missing script", "language", "ces"],
             ["language list", "language", ["ces_Latn"]],
+            ["non-string language", "language", 1],
             ["empty tag", "tags", [""]],
             ["tags not list", "tags", "web"],
         ]
