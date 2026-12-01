@@ -27,6 +27,8 @@ relevant details required for the packaging process.
 Example of a `metadata.yaml`:
 ```yaml
 name: HPLT 3.0
+licenses:
+  - CC0-1.0
 url: https://hplt-project.org/datasets/v3.0
 catalogue: hplt/3.0/sorted
 suffix: .jsonl.gz

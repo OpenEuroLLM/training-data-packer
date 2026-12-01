@@ -47,6 +47,7 @@ class TestProcess(unittest.TestCase):
     def _write_metadata(self, megatron_lm: dict) -> None:
         metadata = {
             "name": "test",
+            "licenses": ["CC-BY-4.0"],
             "release": {"default": {"input": "source", "pack": "flat"}},
             "megatron-lm": megatron_lm,
         }

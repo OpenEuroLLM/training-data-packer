@@ -1,4 +1,6 @@
 name: Common-pile Stackv2
+licenses:
+  - CC-BY-4.0
 catalogue: common-pile/0.1/stackv2
 megatron-lm:
   default:
