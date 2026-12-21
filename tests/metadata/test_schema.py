@@ -129,6 +129,8 @@ class LicensesSchemaTest(unittest.TestCase):
             ["bsd-2-clause", "BSD-2-Clause"],
             ["cc-by-sa-3.0", "CC-BY-SA-3.0"],
             ["cdla-permissive-1.0", "CDLA-Permissive-1.0"],
+            ["common-crawl-tos", "CC-TOS"],
+            ["project-specific-tos", "TOS"],
             ["unknown", "unknown"],
         ]
     )
